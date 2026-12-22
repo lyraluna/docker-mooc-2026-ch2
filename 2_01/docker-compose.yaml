@@ -1,0 +1,6 @@
+services:
+  simple-web-service:
+    image: devopsdockeruh/simple-web-service
+    build: .
+    volumes:
+      - ${PWD}/log.txt:/usr/src/app/text.log

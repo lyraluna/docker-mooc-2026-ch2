@@ -1,0 +1,18 @@
+# use here COPY 1_13 .
+FROM golang:1.16
+
+# Expose port 8080
+EXPOSE 8080
+
+# Set workdir
+WORKDIR /usr/src/app
+
+# Copy files to workdir
+COPY example-app/backend .
+
+ENV REQUEST_ORIGIN="http://localhost:5001"
+# Run go build to generate binary
+RUN go build
+
+# Set entrypoint
+CMD ["./server"]
